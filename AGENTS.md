@@ -75,3 +75,5 @@ The mill build at `build-files/mockito/mill/build.mill` was copied directly from
 ## Result files
 
 Results are hyperfine JSON at `results/<repo>/<tool>-<scenario>.json`. The aggregator expects filenames in exactly this format. Avoid changing the naming convention.
+
+`results/<repo>/<tool>.version` holds the version the tool actually ran with, printed by `build_tools.<tool>.version` in `benchmarks.yaml`. The aggregator shows it on the results page.

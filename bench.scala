@@ -24,6 +24,7 @@ case class HyperfineConfig(
 
 case class BuildToolDef(
   install: String,
+  version: String,
   shutdown: Option[String] = None
 ) derives YamlDecoder
 
@@ -77,8 +78,10 @@ case class BenchmarkEntry(
   stddev: Double,
   min: Double,
   max: Double,
-  median: Double
-)
+  median: Double,
+  version: Option[String] = None
+):
+  def label: String = version.fold(tool)(v => s"$tool $v")
 
 // ── Tool colors ─────────────────────────────────────────────────────────────
 
@@ -202,6 +205,27 @@ def overlayBuildFiles(scriptDir: os.Path, repoName: String, toolName: String, ta
       val dest = targetDir / src.last
       os.copy(src, dest, mergeFolders = true, replaceExisting = true)
     }
+
+// ── Tool versions ───────────────────────────────────────────────────────────
+
+/** The version a tool actually ran with, stored next to its hyperfine results. */
+object ToolVersion:
+  private val Extension = "version"
+
+  def file(repoResultsDir: os.Path, tool: String): os.Path =
+    repoResultsDir / s"$tool.$Extension"
+
+  def isVersionFile(path: os.Path): Boolean = path.ext == Extension
+
+  def toolOf(path: os.Path): String = path.last.stripSuffix(s".$Extension")
+
+  /** Runs `command` in the benchmarked repo; its last non-blank stdout line is the version. */
+  def detect(command: String, repoDir: os.Path): String =
+    val res = os.proc("bash", "-c", command).call(cwd = repoDir, stderr = os.Inherit)
+    val version = res.out.lines().map(_.trim).filter(_.nonEmpty).lastOption.getOrElse("")
+    if !version.matches("[0-9][0-9A-Za-z.+-]*") then
+      throw new RuntimeException(s"'$command' did not print a version, got: '$version'")
+    version
 
 // ── Result parsing ──────────────────────────────────────────────────────────
 

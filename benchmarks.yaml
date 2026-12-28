@@ -11,6 +11,8 @@
 #
 # Fields in `build_tools.<name>`:
 #   install  - how to install the tool on a fresh CI runner
+#   version  - prints the version in use, run in the cloned repo after setup; the last line of stdout is
+#              stored as results/<repo>/<tool>.version and shown on the results page
 #   shutdown - clean up daemons / processes after benchmarking
 #
 # Fields per repo:
@@ -50,12 +52,16 @@ hyperfine:
 build_tools:
   maven:
     install: "echo 'Maven is pre-installed on ubuntu-latest'"
+    version: >-
+      mvn -v | awk '/^Apache Maven/ {print $3}'
     shutdown: ""
   mill:
     install: |
       curl -L https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/1.1.5/mill-dist-1.1.5-mill.sh -o mill
       chmod +x mill
       sudo mv mill /usr/local/bin/mill
+    version: >-
+      mill version
     shutdown: "mill shutdown || true"
   deder:
     install: |-
@@ -69,6 +75,8 @@ build_tools:
       sudo chmod 644 /etc/apt/trusted.gpg.d/scalasbt-release.gpg
       sudo apt-get update
       sudo apt-get install sbt -y
+    version: >-
+      deder version | sed -n 's/^Server version: *//p'
     shutdown: "deder shutdown || true"
   bleep:
     install: |
@@ -89,9 +97,13 @@ build_tools:
       tar xf bleep.tar.gz
       sudo mv bleep /usr/local/bin/bleep
       rm -f bleep.tar.gz
+    version: >-
+      sed -n 's/^$version: *//p' bleep.yaml
     shutdown: ""
   gradle:
     install: "chmod +x gradlew || true"
+    version: >-
+      ./gradlew --version | sed -n 's/^Gradle //p'
     shutdown: "./gradlew --stop || pkill -f GradleDaemon || true"
   sbt:
     install: |
@@ -103,6 +115,8 @@ build_tools:
       sudo chmod 644 /etc/apt/trusted.gpg.d/scalasbt-release.gpg
       sudo apt-get update
       sudo apt-get install sbt -y
+    version: >-
+      sed -n 's/^ *sbt.version *= *//p' project/build.properties
     shutdown: "sbt --client shutdown || true"
   sbt2:
     install: |
@@ -110,6 +124,8 @@ build_tools:
       echo "deb [signed-by=/etc/apt/keyrings/scalasbt.gpg] https://repo.scala-sbt.org/scalasbt/debian all main" | sudo tee /etc/apt/sources.list.d/sbt.list
       sudo apt-get update
       sudo apt-get install sbt -y
+    version: >-
+      sed -n 's/^ *sbt.version *= *//p' project/build.properties
     shutdown: "sbt --client shutdown || true"
 
 repos:

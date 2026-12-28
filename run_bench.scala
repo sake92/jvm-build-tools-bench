@@ -116,6 +116,13 @@ object RunBench:
     val repoResultsDir = resultsDirPath / toolConfig.repo
     os.makeDir.all(repoResultsDir)
 
+    // Record the version that is really used, after setup has started any daemons
+    runPhase("version") {
+      val version = ToolVersion.detect(buildToolDef.version, repoDir)
+      println(s">>> ${toolConfig.build_tool_name} version: $version")
+      os.write.over(ToolVersion.file(repoResultsDir, toolConfig.build_tool_name), version + "\n")
+    }
+
     val hf = benchConfig.hyperfine
 
     val writtenFiles = List.newBuilder[os.Path]
