@@ -36,15 +36,17 @@ jobs:
   bench:
     needs: setup
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60   # cats-sbt2 takes close to 30
     strategy:
+      max-parallel: 8   # Maven Central rate-limits us when too many runners download at once
       matrix: ${{ fromJson(needs.setup.outputs.matrix) }}
       fail-fast: false   # don't cancel other tools if one fails
     steps:
       - uses: actions/checkout@v4
       - uses: coursier/cache-action@v7
         with:
-          extraFiles: deder.pkl
+          # new tool versions need a new cache, otherwise they are downloaded again on every run
+          extraFiles: '["benchmarks.yaml", "build-files/**"]'
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:

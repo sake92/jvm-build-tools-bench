@@ -1,2 +1,2 @@
-addSbtPlugin("com.github.sbt.junit" % "sbt-jupiter-interface" % "0.18.0")
+addSbtPlugin("com.github.sbt.junit" % "sbt-jupiter-interface" % "0.19.0")
 

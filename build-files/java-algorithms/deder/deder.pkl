@@ -1,4 +1,4 @@
-amends "https://sake92.github.io/deder/config/v0.19.1/DederProject.pkl"
+amends "https://sake92.github.io/deder/config/v0.28.0/DederProject.pkl"
 
 local const _pair =
   new CreateJavaModules {
@@ -13,11 +13,11 @@ local const _pair =
     testTemplate = (template.asTest()) {
       testParallelism = 1
       deps {
-        "com.github.sbt.junit:jupiter-interface:0.16.0"
-        "org.junit.jupiter:junit-jupiter:5.14.0"
-        "org.junit.jupiter:junit-jupiter-engine:5.14.0"
-        "org.assertj:assertj-core:3.27.6"
-        "org.mockito:mockito-core:5.20.0"
+        "com.github.sbt.junit:jupiter-interface:0.19.0"
+        "org.junit.jupiter:junit-jupiter:6.0.3"
+        "org.junit.jupiter:junit-jupiter-engine:6.0.3"
+        "org.assertj:assertj-core:3.27.7"
+        "org.mockito:mockito-core:5.23.0"
       }
     }
   }.get
