@@ -51,13 +51,17 @@ hyperfine:
 
 build_tools:
   maven:
-    install: "echo 'Maven is pre-installed on ubuntu-latest'"
+    install: |
+      # the Maven that is pre-installed on ubuntu-latest lags behind
+      MAVEN_VERSION=3.9.16
+      curl -fsSL "https://repo1.maven.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" | sudo tar xz -C /opt
+      sudo ln -sf "/opt/apache-maven-${MAVEN_VERSION}/bin/mvn" /usr/local/bin/mvn
     version: >-
       mvn -v | awk '/^Apache Maven/ {print $3}'
     shutdown: ""
   mill:
     install: |
-      curl -L https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/1.1.5/mill-dist-1.1.5-mill.sh -o mill
+      curl -L https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/1.4.2/mill-dist-1.4.2-mill.sh -o mill
       chmod +x mill
       sudo mv mill /usr/local/bin/mill
     version: >-
@@ -80,13 +84,12 @@ build_tools:
     shutdown: "deder shutdown || true"
   bleep:
     install: |
-      BLEEP_VERSION=v1.0.0-M9
+      BLEEP_VERSION=v1.0.0-RC2
       case "$(uname -s)-$(uname -m)" in
         Linux-x86_64)   BLEEP_ASSET=bleep-x86_64-pc-linux.tar.gz ;;
         Linux-aarch64)  BLEEP_ASSET=bleep-arm64-pc-linux.tar.gz ;;
         Linux-arm64)    BLEEP_ASSET=bleep-arm64-pc-linux.tar.gz ;;
         Darwin-arm64)   BLEEP_ASSET=bleep-arm64-apple-darwin.tar.gz ;;
-        Darwin-x86_64)  BLEEP_ASSET=bleep-x86_64-apple-darwin.tar.gz ;;
         *)
           echo "Unsupported platform for bleep: $(uname -s)-$(uname -m)" >&2
           exit 1
@@ -245,7 +248,7 @@ tools:
         command: "sbt --client test"
 
   # ── java-algorithms: sbt2 ───────────────────────────────────────────────────────────
-  # build-files/java-algorithms/sbt2/ is copied over the cloned repo (sbt 2.0.0-RC12)
+  # build-files/java-algorithms/sbt2/ is copied over the cloned repo
   - build_tool_name: sbt2
     repo: java-algorithms
     setup: "sbt --client compile"
@@ -292,7 +295,7 @@ tools:
         command: "sbt --client test"
 
   # ── scala-algorithms: sbt2 ──────────────────────────────────────────────────────────
-  # build-files/scala-algorithms/sbt2/ is copied over the cloned repo (sbt 2.0.0-RC12)
+  # build-files/scala-algorithms/sbt2/ is copied over the cloned repo
   - build_tool_name: sbt2
     repo: scala-algorithms
     setup: |
@@ -421,7 +424,7 @@ tools:
         command: "sbt --client 'clean; compile'"
 
   # ── cats: sbt2 ────────────────────────────────────────────────
-  # build-files/cats/sbt2/ is copied over the cloned repo (sbt 2.0.0-RC12)
+  # build-files/cats/sbt2/ is copied over the cloned repo
   - build_tool_name: sbt2
     repo: cats
     setup: "sbt --client compile"
@@ -432,7 +435,7 @@ tools:
         command: "sbt --client 'clean; cleanFull; compile'"
   
   # ── cats: deder ────────────────────────────────────────────────
-  # build-files/cats/deder/ is copied over the cloned repo (sbt 2.0.0-RC12)
+  # build-files/cats/deder/ is copied over the cloned repo
   - build_tool_name: deder
     repo: cats
     setup: |
