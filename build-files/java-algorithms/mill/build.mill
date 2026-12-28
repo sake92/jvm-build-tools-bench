@@ -11,6 +11,8 @@ object `package` extends MavenModule {
     mvn"org.apache.commons:commons-collections4:4.5.0"
   )
   object test extends MavenTests, TestModule.Junit6 {
+    // one test JVM, one class at a time, same as the other tools
+    def testParallelism = false
     def mvnDeps = Seq(
       mvn"org.junit.jupiter:junit-jupiter:6.0.3",
       mvn"org.junit.platform:junit-platform-launcher:6.0.3",
