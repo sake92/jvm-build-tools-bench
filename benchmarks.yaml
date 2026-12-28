@@ -265,7 +265,8 @@ tools:
           - src/main/java/com/thealgorithms/sorts/InsertionSort.java
           - src/main/java/com/thealgorithms/sorts/SelectionSort.java
       test:
-        command: "sbt --client test"
+        # plain `test` is served from sbt 2's cache after the first run
+        command: "sbt --client testFull"
 
   ######### scala-algorithms #########
   # ── scala-algorithms: sbt ───────────────────────────────────────────────────────────
@@ -319,7 +320,8 @@ tools:
           - src/main/scala/Sort/InsertionSort.scala
           - src/main/scala/Sort/SelectionSort.scala
       test:
-        command: "sbt --client test"
+        # plain `test` is served from sbt 2's cache after the first run
+        command: "sbt --client testFull"
 
   # ── scala-algorithms: Deder ───────────────────────────────────────────────────────────
   - build_tool_name: deder
