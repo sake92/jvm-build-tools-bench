@@ -16,4 +16,6 @@ lazy val root = (project in file("."))
     ),
     // Fork the JVM for tests — required for JUnit class-loader isolation
     Test / fork := true,
+    // One test JVM, one class at a time, same as the other tools
+    Test / testForkedParallel := false,
   )

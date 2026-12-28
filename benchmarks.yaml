@@ -168,7 +168,8 @@ tools:
           - src/main/java/com/thealgorithms/sorts/InsertionSort.java
           - src/main/java/com/thealgorithms/sorts/SelectionSort.java
       test:
-        command: "mvn test -q -DforkCount=8 -DreuseForks=true"
+        # one test JVM like the other tools, without the coverage that only the pom sets up
+        command: "mvn test -q -DforkCount=1 -DreuseForks=true -Djacoco.skip=true"
 
   # ── java-algorithms: Mill ───────────────────────────────────────────────────────────
   # build-files/java-algorithms/mill/ is copied over the cloned repo
