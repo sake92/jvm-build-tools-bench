@@ -40,7 +40,8 @@ object Aggregate:
       sys.exit(1)
 
     println(s"Scanning $resultsPath for benchmark results...")
-    val allData = loadResults(resultsPath, validTypes)
+    val versions = loadVersions(resultsPath)
+    val allData = loadResults(resultsPath, validTypes, versions)
     if allData.isEmpty then
       println("No benchmark results found.")
       sys.exit(1)
@@ -61,13 +62,27 @@ object Aggregate:
 
   // ── Data loading ──────────────────────────────────────────────────────────
 
-  private def loadResults(resultsDir: os.Path, validTypes: Set[String]): Map[String, Map[String, List[BenchmarkEntry]]] =
+  /** (repo, tool) -> version */
+  private def loadVersions(resultsDir: os.Path): Map[(String, String), String] =
+    os.walk(resultsDir)
+      .filter(ToolVersion.isVersionFile)
+      .map(path => (repoOf(path, resultsDir), ToolVersion.toolOf(path)) -> os.read(path).trim)
+      .toMap
+
+  private def repoOf(path: os.Path, resultsDir: os.Path): String =
+    if path / os.up == resultsDir then resultsDir.last else (path / os.up).last
+
+  private def loadResults(
+    resultsDir: os.Path,
+    validTypes: Set[String],
+    versions: Map[(String, String), String]
+  ): Map[String, Map[String, List[BenchmarkEntry]]] =
     import scala.collection.mutable
 
     val byRepo = mutable.Map.empty[String, mutable.Map[String, mutable.Map[String, BenchmarkEntry]]]
 
     for path <- os.walk(resultsDir) if path.ext == "json" && !path.last.startsWith(".") do
-      val repo = if path / os.up == resultsDir then resultsDir.last else (path / os.up).last
+      val repo = repoOf(path, resultsDir)
 
       val stem = path.last.stripSuffix(".json")
       parseResultStem(stem, validTypes) match
@@ -81,7 +96,7 @@ object Aggregate:
 
           val parsed = tryParseHyperfine(path)
           parsed.foreach { entry =>
-            val e = entry.copy(tool = tool)
+            val e = entry.copy(tool = tool, version = versions.get((repo, tool)))
             val repoMap = byRepo.getOrElseUpdate(repo, mutable.Map.empty)
             val scenarioMap = repoMap.getOrElseUpdate(scenario, mutable.Map.empty)
             scenarioMap(tool) = e
@@ -129,6 +144,7 @@ object Aggregate:
       "entries" -> ujson.Arr(entries.map { e =>
         ujson.Obj(
           "tool" -> ujson.Str(e.tool),
+          "version" -> e.version.fold[ujson.Value](ujson.Null)(ujson.Str(_)),
           "mean" -> ujson.Num(e.mean),
           "stddev" -> ujson.Num(e.stddev),
           "min" -> ujson.Num(e.min),
@@ -146,10 +162,10 @@ object Aggregate:
     val title = scenario.replace("-", " ").split(" ").map(_.capitalize).mkString(" ")
     val sb = new StringBuilder
     sb.append(s"# JVM Build Tools Benchmark — $repo — $title\n\n")
-    sb.append("| Tool | Mean | Stddev | Min | Max |\n")
-    sb.append("|------|-----:|-------:|----:|----:|\n")
+    sb.append("| Tool | Version | Mean | Stddev | Min | Max |\n")
+    sb.append("|------|---------|-----:|-------:|----:|----:|\n")
     for e <- entries do
-      sb.append(s"| ${e.tool} | ${fmtMs(e.mean)} | ± ${fmtMs(e.stddev)} | ${fmtMs(e.min)} | ${fmtMs(e.max)} |\n")
+      sb.append(s"| ${e.tool} | ${e.version.getOrElse("unknown")} | ${fmtMs(e.mean)} | ± ${fmtMs(e.stddev)} | ${fmtMs(e.min)} | ${fmtMs(e.max)} |\n")
     sb.append("\n")
     val out = outputDir / "summary.md"
     os.write.over(out, sb.toString)
@@ -164,13 +180,13 @@ object Aggregate:
     if entries.isEmpty then return
 
     val maxMean = entries.map(_.mean).max
-    val maxToolLen = entries.map(_.tool.length).max
+    val maxToolLen = entries.map(_.label.length).max
 
     println(s"\n  [$repo] $scenario (mean time, lower is better)")
     for e <- entries do
       val barLen = if maxMean > 0 then Math.round((e.mean / maxMean) * BarWidth).toInt else 0
       val bar = BarChar * barLen
-      val label = e.tool.padTo(maxToolLen, ' ')
+      val label = e.label.padTo(maxToolLen, ' ')
       val meanMs = e.mean * 1000
       val stddevMs = e.stddev * 1000
       val barPadded = bar.padTo(BarWidth, ' ')
@@ -194,13 +210,18 @@ object Aggregate:
       val openAttr = if first then " open" else ""
       first = false
 
+      val toolVersions = scenarios.values.flatten.map(e => e.tool -> e.version.getOrElse("unknown")).toMap
+      val versionItems = toolVersions.toSeq.sorted
+        .map { case (tool, version) => s"<li>$tool <strong>$version</strong></li>" }
+        .mkString
+
       val charts = new StringBuilder
       for (scenario, entries) <- scenarios.toSeq.sortBy(_._1) do
         val scenarioTitle = scenario.replace("-", " ").split(" ").map(_.capitalize).mkString(" ")
         val chartHeight = Math.max(150, entries.size * 35 + 90)
         // Build a clean JSON array of entries
         val entriesJson = entries.map { e =>
-          s"""{"tool":"${e.tool}","mean":${e.mean},"stddev":${e.stddev},"min":${e.min},"max":${e.max},"median":${e.median}}"""
+          s"""{"tool":"${e.tool}","label":"${e.label}","mean":${e.mean},"stddev":${e.stddev},"min":${e.min},"max":${e.max},"median":${e.median}}"""
         }.mkString("[", ",", "]")
         val chartJson = s"""{"title":"$scenarioTitle","repo":"$repo","scenario":"$scenario","entries":$entriesJson}"""
         charts.append(
@@ -221,6 +242,7 @@ object Aggregate:
         s"""  <details$openAttr>
            |    <summary>$repo</summary>
            |    <div class="repo-body">
+           |      <ul class="versions" aria-label="Build tool versions">$versionItems</ul>
            |      <div class="charts">
            |$charts
            |      </div>
@@ -246,6 +268,8 @@ object Aggregate:
          |  summary::before { content: "\\25B6 "; font-size: 0.8em; color: #666; }
          |  details[open] summary::before { content: "\\25BC "; }
          |  .repo-body { padding: 1rem; }
+         |  .versions { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+         |  .versions li { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.85rem; }
          |  .charts { display: flex; flex-wrap: wrap; gap: 1rem; }
          |  figure { margin: 0; flex: 1 1 400px; }
          |  .chart-wrapper { width: 100%; position: relative; }
@@ -280,7 +304,7 @@ object Aggregate:
          |      new Chart(canvas, {
          |        type: 'bar',
          |        data: {
-         |          labels: entries.map(e => e.tool),
+         |          labels: entries.map(e => e.label),
          |          datasets: [{
          |            data: entries.map(e => e.mean * 1000),
          |            backgroundColor: entries.map(e => toolColors[e.tool] || '#999'),

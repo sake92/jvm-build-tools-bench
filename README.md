@@ -62,6 +62,7 @@ Results land in `results/` by default:
 ```text
 results/
 ├── java-algorithms/
+│   ├── maven.version              # version the tool actually ran with
 │   ├── maven-compile-clean.json
 │   ├── maven-compile-incremental.json
 │   ├── maven-test.json
@@ -81,7 +82,7 @@ Each file is a standard hyperfine JSON export — use `cat results/java-algorith
 Results are published to **GitHub Pages** after each CI run:
 > `https://sake92.github.io/jvm-build-tools-bench/`
 
-The page has one collapsible section per repo with separate SVG charts and report links for each scenario.
+The page has one collapsible section per repo with separate SVG charts and report links for each scenario, plus the version each build tool actually ran with.
 
 You can also download the **`results-aggregated`** artifact from the Actions tab. It contains:
 
