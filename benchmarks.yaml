@@ -273,11 +273,10 @@ tools:
   - build_tool_name: sbt
     repo: scala-algorithms
     setup: |
-      # scala version is old; use gsed on macOS, sed on Linux
-      SED=$(command -v gsed 2>/dev/null || echo sed)
-      $SED -i 's/scalaVersion := "2.13.6",/scalaVersion := "2.13.11",/g' build.sbt
+      # scala version is old (-i.bak works with both GNU and BSD/macOS sed)
+      sed -i.bak 's/scalaVersion := "2.13.6",/scalaVersion := "2.13.11",/g' build.sbt
       # disable scalafmtOnCompile so benchmarks measure pure compilation
-      $SED -i 's/scalafmtOnCompile := true/scalafmtOnCompile := false/g' build.sbt
+      sed -i.bak 's/scalafmtOnCompile := true/scalafmtOnCompile := false/g' build.sbt
       sbt --client compile
     benchmarks:
       compile-clean:
@@ -300,11 +299,10 @@ tools:
   - build_tool_name: sbt2
     repo: scala-algorithms
     setup: |
-      # scala version is old; use gsed on macOS, sed on Linux
-      SED=$(command -v gsed 2>/dev/null || echo sed)
-      $SED -i 's/scalaVersion := "2.13.6",/scalaVersion := "2.13.11",/g' build.sbt
+      # scala version is old (-i.bak works with both GNU and BSD/macOS sed)
+      sed -i.bak 's/scalaVersion := "2.13.6",/scalaVersion := "2.13.11",/g' build.sbt
       # disable scalafmtOnCompile so benchmarks measure pure compilation
-      $SED -i 's/scalafmtOnCompile := true/scalafmtOnCompile := false/g' build.sbt
+      sed -i.bak 's/scalafmtOnCompile := true/scalafmtOnCompile := false/g' build.sbt
       sbt --client compile
     benchmarks:
       compile-clean:
