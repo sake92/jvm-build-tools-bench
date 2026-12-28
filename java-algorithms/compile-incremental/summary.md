@@ -1,9 +1,9 @@
 # JVM Build Tools Benchmark — java-algorithms — Compile Incremental
 
-| Tool | Mean | Stddev | Min | Max |
-|------|-----:|-------:|----:|----:|
-| deder | 93.2 ms | ± 17.1 ms | 73.8 ms | 131.1 ms |
-| sbt | 112.8 ms | ± 11.0 ms | 102.9 ms | 142.5 ms |
-| mill | 196.8 ms | ± 30.1 ms | 158.4 ms | 233.3 ms |
-| maven | 6872.5 ms | ± 152.4 ms | 6657.5 ms | 7044.3 ms |
+| Tool | Version | Mean | Stddev | Min | Max |
+|------|---------|-----:|-------:|----:|----:|
+| deder | 0.19.1 | 61.5 ms | ± 13.4 ms | 47.7 ms | 91.1 ms |
+| mill | 1.1.2 | 130.1 ms | ± 21.5 ms | 81.7 ms | 152.6 ms |
+| sbt | 1.12.9 | 162.8 ms | ± 7.4 ms | 153.4 ms | 174.4 ms |
+| maven | 3.9.15 | 5333.5 ms | ± 181.1 ms | 5101.5 ms | 5553.8 ms |
 

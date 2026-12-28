@@ -14,6 +14,8 @@
   summary::before { content: "\25B6 "; font-size: 0.8em; color: #666; }
   details[open] summary::before { content: "\25BC "; }
   .repo-body { padding: 1rem; }
+  .versions { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+  .versions li { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.85rem; }
   .charts { display: flex; flex-wrap: wrap; gap: 1rem; }
   figure { margin: 0; flex: 1 1 400px; }
   .chart-wrapper { width: 100%; position: relative; }
@@ -32,27 +34,28 @@
     timing comparisons. Treat results as indicative rather than definitive.
   </p>
   <p><a href="https://github.com/sake92/jvm-build-tools-bench">View on GitHub</a></p>
-  <p class="timestamp">Generated 2026-06-19 14:57 UTC</p>
+  <p class="timestamp">Generated 2026-12-28 21:56 UTC</p>
 
   <details open>
     <summary>cats</summary>
     <div class="repo-body">
+      <ul class="versions" aria-label="Build tool versions"><li>deder <strong>0.19.5</strong></li><li>sbt <strong>1.12.9</strong></li><li>sbt2 <strong>2.0.0</strong></li></ul>
       <div class="charts">
       <figure>
         <div class="chart-wrapper" style="height: 195px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile All Modules","repo":"cats","scenario":"compile-all-modules","entries":[{"tool":"sbt","mean":25.07867715268,"stddev":0.5566366022870722,"min":23.83351721138,"max":25.80421339538,"median":25.119782312879998},{"tool":"deder","mean":34.38836346336,"stddev":0.5496531111190435,"min":33.76849636856,"max":35.31776668156,"median":34.32373626306},{"tool":"sbt2","mean":67.61543788013998,"stddev":2.966665249429586,"min":64.11942899153999,"max":75.46989295853999,"median":67.26862662703999}]}</script>
+        <script type="application/json">{"title":"Compile All Modules","repo":"cats","scenario":"compile-all-modules","entries":[{"tool":"sbt","label":"sbt 1.12.9","mean":26.811080361080002,"stddev":0.6947047009675112,"min":25.663803663280003,"max":28.11685309928,"median":26.692867131280003},{"tool":"deder","label":"deder 0.19.5","mean":36.08697668672,"stddev":1.0357860801987857,"min":33.89799007032,"max":37.682807275319995,"median":36.020146935819994},{"tool":"sbt2","label":"sbt2 2.0.0","mean":61.449913148380006,"stddev":0.5764745996683288,"min":60.44604451638,"max":62.22883678638,"median":61.56159804788}]}</script>
         <figcaption>Compile All Modules
           (<a href="cats/compile-all-modules/summary.json">json</a>,
            <a href="cats/compile-all-modules/summary.md">md</a>)
         </figcaption>
       </figure>
       <figure>
-        <div class="chart-wrapper" style="height: 160px">
+        <div class="chart-wrapper" style="height: 195px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Single Module","repo":"cats","scenario":"compile-single-module","entries":[{"tool":"sbt","mean":19.336745245,"stddev":1.2572449932290237,"min":18.699997808,"max":22.861981592,"median":18.8939951015},{"tool":"deder","mean":21.40955970614,"stddev":0.3079833993982542,"min":20.98278060474,"max":21.950950744740002,"median":21.36618469624}]}</script>
+        <script type="application/json">{"title":"Compile Single Module","repo":"cats","scenario":"compile-single-module","entries":[{"tool":"sbt","label":"sbt 1.12.9","mean":21.35061001706,"stddev":0.9174957097973817,"min":20.75937438106,"max":23.84854226106,"median":21.12776379856},{"tool":"deder","label":"deder 0.19.5","mean":34.92203059352,"stddev":1.409070335264785,"min":33.40717422102,"max":37.99525822102,"median":34.628474470019995},{"tool":"sbt2","label":"sbt2 2.0.0","mean":49.282221907940006,"stddev":0.7080143819176675,"min":48.06588372714,"max":50.48384634014,"median":49.21959670014}]}</script>
         <figcaption>Compile Single Module
           (<a href="cats/compile-single-module/summary.json">json</a>,
            <a href="cats/compile-single-module/summary.md">md</a>)
@@ -65,12 +68,13 @@
   <details>
     <summary>java-algorithms</summary>
     <div class="repo-body">
+      <ul class="versions" aria-label="Build tool versions"><li>deder <strong>0.19.1</strong></li><li>maven <strong>3.9.15</strong></li><li>mill <strong>1.1.2</strong></li><li>sbt <strong>1.12.9</strong></li></ul>
       <div class="charts">
       <figure>
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Clean","repo":"java-algorithms","scenario":"compile-clean","entries":[{"tool":"sbt","mean":3.8008599812199995,"stddev":0.44496552642754933,"min":3.36090480452,"max":4.53123445652,"median":3.61476061252},{"tool":"deder","mean":5.15567729908,"stddev":0.31233632085855656,"min":4.846304331880001,"max":5.762092158880001,"median":5.048326618380001},{"tool":"mill","mean":5.742454807460001,"stddev":0.4291187280773417,"min":5.33278091106,"max":6.39754063406,"median":5.57645056756},{"tool":"maven","mean":7.1765000707599995,"stddev":0.14054269267617775,"min":6.9665893277599995,"max":7.37749623776,"median":7.186209012259999}]}</script>
+        <script type="application/json">{"title":"Compile Clean","repo":"java-algorithms","scenario":"compile-clean","entries":[{"tool":"deder","label":"deder 0.19.1","mean":3.1329056687400003,"stddev":0.30666743865585616,"min":2.91050600734,"max":3.86959661834,"median":2.9673458643400004},{"tool":"mill","label":"mill 1.1.2","mean":4.05280028396,"stddev":0.1940662172981638,"min":3.73090129586,"max":4.39105189386,"median":3.9992991388600005},{"tool":"sbt","label":"sbt 1.12.9","mean":5.0404016067,"stddev":0.5306056217238587,"min":4.515458750600001,"max":6.1849222376,"median":4.865457917600001},{"tool":"maven","label":"maven 3.9.15","mean":5.505166877020001,"stddev":0.16409688237533157,"min":5.20864515402,"max":5.70560791902,"median":5.49898631802}]}</script>
         <figcaption>Compile Clean
           (<a href="java-algorithms/compile-clean/summary.json">json</a>,
            <a href="java-algorithms/compile-clean/summary.md">md</a>)
@@ -80,7 +84,7 @@
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Incremental","repo":"java-algorithms","scenario":"compile-incremental","entries":[{"tool":"deder","mean":0.09323926630000003,"stddev":0.017113364300009613,"min":0.07376865680000001,"max":0.1311343888,"median":0.09279919230000001},{"tool":"sbt","mean":0.11283406978000002,"stddev":0.010952509635858448,"min":0.10289233018,"max":0.14245423918000003,"median":0.11081776018},{"tool":"mill","mean":0.19677763438,"stddev":0.030133287194579708,"min":0.15839180518,"max":0.23329611418,"median":0.19822226518000002},{"tool":"maven","mean":6.87250170276,"stddev":0.15240663407718003,"min":6.65753390306,"max":7.04433341306,"median":6.94280330806}]}</script>
+        <script type="application/json">{"title":"Compile Incremental","repo":"java-algorithms","scenario":"compile-incremental","entries":[{"tool":"deder","label":"deder 0.19.1","mean":0.0615466496,"stddev":0.01337375904434673,"min":0.0477299651,"max":0.0910674471,"median":0.0608105866},{"tool":"mill","label":"mill 1.1.2","mean":0.13006892838,"stddev":0.021506471521498198,"min":0.08169950148,"max":0.15264144948,"median":0.13580762548},{"tool":"sbt","label":"sbt 1.12.9","mean":0.16283982236,"stddev":0.0074301286185803495,"min":0.15344377906,"max":0.17444802606,"median":0.16196800256},{"tool":"maven","label":"maven 3.9.15","mean":5.33346087032,"stddev":0.1811184870307381,"min":5.1014738810199995,"max":5.5537648720199995,"median":5.3277308135200006}]}</script>
         <figcaption>Compile Incremental
           (<a href="java-algorithms/compile-incremental/summary.json">json</a>,
            <a href="java-algorithms/compile-incremental/summary.md">md</a>)
@@ -90,7 +94,7 @@
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Test","repo":"java-algorithms","scenario":"test","entries":[{"tool":"deder","mean":26.446932828899996,"stddev":2.1822525072151384,"min":23.717496881200002,"max":29.221102827200003,"median":27.4883941707},{"tool":"mill","mean":30.98715223658,"stddev":0.9937889750917683,"min":29.58202891048,"max":32.03810225548,"median":31.507492777979998},{"tool":"sbt","mean":34.78872429286,"stddev":0.5504902180371813,"min":34.11763830256,"max":35.57697426856,"median":34.56623605306},{"tool":"maven","mean":68.38520677982001,"stddev":1.809793260314946,"min":65.83078635552,"max":70.65549343752001,"median":68.50898819602}]}</script>
+        <script type="application/json">{"title":"Test","repo":"java-algorithms","scenario":"test","entries":[{"tool":"deder","label":"deder 0.19.1","mean":0.052490388980000004,"stddev":0.00440198212255232,"min":0.04619530528,"max":0.05989139428,"median":0.052061544280000004},{"tool":"mill","label":"mill 1.1.2","mean":20.3775605315,"stddev":0.6699201890147044,"min":19.4561105514,"max":21.7057023454,"median":20.2502686699},{"tool":"sbt","label":"sbt 1.12.9","mean":41.46197295318,"stddev":0.6256158426472598,"min":40.67471030188,"max":42.53764768888,"median":41.33290520888},{"tool":"maven","label":"maven 3.9.15","mean":58.58475018448,"stddev":2.0375969827728424,"min":55.389283286179996,"max":61.194851694179995,"median":59.14543415868}]}</script>
         <figcaption>Test
           (<a href="java-algorithms/test/summary.json">json</a>,
            <a href="java-algorithms/test/summary.md">md</a>)
@@ -103,12 +107,13 @@
   <details>
     <summary>mockito</summary>
     <div class="repo-body">
+      <ul class="versions" aria-label="Build tool versions"><li>deder <strong>0.19.1</strong></li><li>gradle <strong>8.5</strong></li><li>mill <strong>1.1.5</strong></li></ul>
       <div class="charts">
       <figure>
         <div class="chart-wrapper" style="height: 195px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile All Modules","repo":"mockito","scenario":"compile-all-modules","entries":[{"tool":"deder","mean":6.417320414360001,"stddev":0.4235838033063072,"min":5.92843574806,"max":7.36003583906,"median":6.3947616405600005},{"tool":"mill","mean":13.05231311652,"stddev":0.29201874544426387,"min":12.59357825912,"max":13.601833104119999,"median":12.96487311162},{"tool":"gradle","mean":16.67206804226,"stddev":0.22061313183037798,"min":16.33399221326,"max":17.03130232026,"median":16.65352577526}]}</script>
+        <script type="application/json">{"title":"Compile All Modules","repo":"mockito","scenario":"compile-all-modules","entries":[{"tool":"deder","label":"deder 0.19.1","mean":3.2523971747800005,"stddev":0.2793231226150633,"min":3.01844111158,"max":3.8388627625800003,"median":3.18879679058},{"tool":"mill","label":"mill 1.1.5","mean":10.753626741519998,"stddev":0.3646139778665969,"min":10.31067332262,"max":11.35466125162,"median":10.741971357619999},{"tool":"gradle","label":"gradle 8.5","mean":13.43659341308,"stddev":0.3736820728225652,"min":13.035970777680001,"max":14.317250406680001,"median":13.33928863418}]}</script>
         <figcaption>Compile All Modules
           (<a href="mockito/compile-all-modules/summary.json">json</a>,
            <a href="mockito/compile-all-modules/summary.md">md</a>)
@@ -118,7 +123,7 @@
         <div class="chart-wrapper" style="height: 195px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Single Module","repo":"mockito","scenario":"compile-single-module","entries":[{"tool":"deder","mean":1.3846322835600002,"stddev":0.01587000344457717,"min":1.3636538247599999,"max":1.41139838476,"median":1.3859307297599999},{"tool":"gradle","mean":11.178079677220001,"stddev":0.44386906008041055,"min":10.694135940919999,"max":12.03557721292,"median":11.01695617692},{"tool":"mill","mean":11.23486796936,"stddev":0.24052539827125105,"min":10.83619928046,"max":11.59282576146,"median":11.258833257960001}]}</script>
+        <script type="application/json">{"title":"Compile Single Module","repo":"mockito","scenario":"compile-single-module","entries":[{"tool":"deder","label":"deder 0.19.1","mean":3.07100796736,"stddev":0.12972269785605156,"min":2.87197033656,"max":3.3047238855599996,"median":3.05375043456},{"tool":"gradle","label":"gradle 8.5","mean":9.10133722342,"stddev":0.32879620931328457,"min":8.65066515092,"max":9.64040158492,"median":9.14261490542},{"tool":"mill","label":"mill 1.1.5","mean":9.15757341254,"stddev":0.29799411590785374,"min":8.59793677544,"max":9.56081568144,"median":9.230914602439999}]}</script>
         <figcaption>Compile Single Module
           (<a href="mockito/compile-single-module/summary.json">json</a>,
            <a href="mockito/compile-single-module/summary.md">md</a>)
@@ -131,12 +136,13 @@
   <details>
     <summary>scala-algorithms</summary>
     <div class="repo-body">
+      <ul class="versions" aria-label="Build tool versions"><li>deder <strong>0.19.1</strong></li><li>mill <strong>1.1.2</strong></li><li>sbt <strong>1.12.9</strong></li><li>sbt2 <strong>2.0.0-RC12</strong></li></ul>
       <div class="charts">
       <figure>
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Clean","repo":"scala-algorithms","scenario":"compile-clean","entries":[{"tool":"deder","mean":1.49226359646,"stddev":0.24325471802801985,"min":1.20476093786,"max":1.89866279886,"median":1.45706681236},{"tool":"sbt","mean":1.6699625785999999,"stddev":0.3091187783027182,"min":1.3460785729000002,"max":2.3890875899,"median":1.5902324229000002},{"tool":"sbt2","mean":6.831281177159999,"stddev":0.15458231312077256,"min":6.70322812656,"max":7.1507328375600006,"median":6.75145991356},{"tool":"mill","mean":6.98615716388,"stddev":0.1352383724921278,"min":6.7811320749799995,"max":7.1477246999799995,"median":7.037518545479999}]}</script>
+        <script type="application/json">{"title":"Compile Clean","repo":"scala-algorithms","scenario":"compile-clean","entries":[{"tool":"sbt","label":"sbt 1.12.9","mean":1.54523070598,"stddev":0.5768437910852007,"min":1.05244846098,"max":2.91531302798,"median":1.32544242598},{"tool":"deder","label":"deder 0.19.1","mean":1.58349157852,"stddev":0.17598052717149837,"min":1.28604320112,"max":1.84580275812,"median":1.6151586241200002},{"tool":"mill","label":"mill 1.1.2","mean":5.1916390976599995,"stddev":0.13114015332700948,"min":4.96660803446,"max":5.38926841446,"median":5.16201678746},{"tool":"sbt2","label":"sbt2 2.0.0-RC12","mean":6.0158492937200005,"stddev":0.23336658527159387,"min":5.59140561132,"max":6.33153228132,"median":6.03204675882}]}</script>
         <figcaption>Compile Clean
           (<a href="scala-algorithms/compile-clean/summary.json">json</a>,
            <a href="scala-algorithms/compile-clean/summary.md">md</a>)
@@ -146,7 +152,7 @@
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Compile Incremental","repo":"scala-algorithms","scenario":"compile-incremental","entries":[{"tool":"deder","mean":0.0252907243,"stddev":0.00342381250320785,"min":0.020159393100000002,"max":0.030033814100000004,"median":0.0259657711},{"tool":"sbt2","mean":0.13040277360000002,"stddev":0.007034392516835072,"min":0.12010157240000001,"max":0.1419259864,"median":0.1303611234},{"tool":"sbt","mean":0.13751091050000003,"stddev":0.009755712550742925,"min":0.1273290572,"max":0.1540891512,"median":0.1352235732},{"tool":"mill","mean":0.18695152203999998,"stddev":0.02493664787945018,"min":0.16335197834,"max":0.22302520134,"median":0.17874880134}]}</script>
+        <script type="application/json">{"title":"Compile Incremental","repo":"scala-algorithms","scenario":"compile-incremental","entries":[{"tool":"deder","label":"deder 0.19.1","mean":0.02782103752,"stddev":0.004910382232811122,"min":0.022689780120000003,"max":0.03516737212,"median":0.02571955412},{"tool":"sbt","label":"sbt 1.12.9","mean":0.12834363068000001,"stddev":0.006795089186720019,"min":0.11662898268,"max":0.13759907168,"median":0.12896542768000002},{"tool":"mill","label":"mill 1.1.2","mean":0.14090629882000003,"stddev":0.020979271879306094,"min":0.08606386952000002,"max":0.16077449652,"median":0.14485179352000002},{"tool":"sbt2","label":"sbt2 2.0.0-RC12","mean":0.15493212618000002,"stddev":0.024797091833865123,"min":0.13292391718000002,"max":0.20569843518000003,"median":0.14412539468000002}]}</script>
         <figcaption>Compile Incremental
           (<a href="scala-algorithms/compile-incremental/summary.json">json</a>,
            <a href="scala-algorithms/compile-incremental/summary.md">md</a>)
@@ -156,7 +162,7 @@
         <div class="chart-wrapper" style="height: 230px">
           <canvas></canvas>
         </div>
-        <script type="application/json">{"title":"Test","repo":"scala-algorithms","scenario":"test","entries":[{"tool":"deder","mean":0.13335197044000002,"stddev":0.02244688689686031,"min":0.11046774264,"max":0.17826803964000001,"median":0.12623065314},{"tool":"sbt2","mean":0.19718875358000004,"stddev":0.009194469094123376,"min":0.18618662538000003,"max":0.21674770238000002,"median":0.19558165888},{"tool":"sbt","mean":0.4634919798,"stddev":0.05050097553656844,"min":0.3999610135,"max":0.5421236505000001,"median":0.45397304950000006},{"tool":"mill","mean":1.0190919247599999,"stddev":0.029545293651710422,"min":0.98327702106,"max":1.08648608906,"median":1.0169432515599999}]}</script>
+        <script type="application/json">{"title":"Test","repo":"scala-algorithms","scenario":"test","entries":[{"tool":"deder","label":"deder 0.19.1","mean":0.027422560559999996,"stddev":0.005727763540438569,"min":0.019534874860000002,"max":0.03617950986000001,"median":0.027671738360000003},{"tool":"sbt2","label":"sbt2 2.0.0-RC12","mean":0.22067891657999997,"stddev":0.016561441524447666,"min":0.19167145398,"max":0.24450890298,"median":0.22064644148},{"tool":"sbt","label":"sbt 1.12.9","mean":0.41641143542000003,"stddev":0.07158253885461234,"min":0.35622404232,"max":0.5524931483200001,"median":0.38340370032000004},{"tool":"mill","label":"mill 1.1.2","mean":0.82509896952,"stddev":0.045268134380643615,"min":0.7596385049200001,"max":0.90395122492,"median":0.8200012244200001}]}</script>
         <figcaption>Test
           (<a href="scala-algorithms/test/summary.json">json</a>,
            <a href="scala-algorithms/test/summary.md">md</a>)
@@ -180,7 +186,7 @@
       new Chart(canvas, {
         type: 'bar',
         data: {
-          labels: entries.map(e => e.tool),
+          labels: entries.map(e => e.label),
           datasets: [{
             data: entries.map(e => e.mean * 1000),
             backgroundColor: entries.map(e => toolColors[e.tool] || '#999'),

@@ -1,9 +1,9 @@
 # JVM Build Tools Benchmark — java-algorithms — Test
 
-| Tool | Mean | Stddev | Min | Max |
-|------|-----:|-------:|----:|----:|
-| deder | 26446.9 ms | ± 2182.3 ms | 23717.5 ms | 29221.1 ms |
-| mill | 30987.2 ms | ± 993.8 ms | 29582.0 ms | 32038.1 ms |
-| sbt | 34788.7 ms | ± 550.5 ms | 34117.6 ms | 35577.0 ms |
-| maven | 68385.2 ms | ± 1809.8 ms | 65830.8 ms | 70655.5 ms |
+| Tool | Version | Mean | Stddev | Min | Max |
+|------|---------|-----:|-------:|----:|----:|
+| deder | 0.19.1 | 52.5 ms | ± 4.4 ms | 46.2 ms | 59.9 ms |
+| mill | 1.1.2 | 20377.6 ms | ± 669.9 ms | 19456.1 ms | 21705.7 ms |
+| sbt | 1.12.9 | 41462.0 ms | ± 625.6 ms | 40674.7 ms | 42537.6 ms |
+| maven | 3.9.15 | 58584.8 ms | ± 2037.6 ms | 55389.3 ms | 61194.9 ms |
 
