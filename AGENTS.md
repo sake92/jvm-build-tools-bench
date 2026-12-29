@@ -64,6 +64,7 @@ The mill build at `build-files/mockito/mill/build.mill` was copied directly from
 - PRs run in **smoke mode** (`BENCH_SMOKE=true`): warmup=0, runs=2 — for fast pipeline validation only
 - Results upload even on partial failure (`if: always()`)
 - Deployment to GitHub Pages only on pushes to `main`
+- A new run cancels the previous one of the same PR or branch; closing/merging a PR cancels its run
 
 ## Deder specifics
 

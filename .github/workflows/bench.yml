@@ -2,6 +2,8 @@ name: JVM Build Tools Benchmark
 
 on:
   pull_request:
+    # "closed" starts a run that skips all jobs, only to cancel the PR's running benchmarks
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,9 +15,16 @@ on:
       - build-files/**
       - .github/workflows/bench.yml
 
+# A new run cancels the previous one of the same PR / branch.
+# Use the PR number, because github.ref of a merged PR is the base branch (main).
+concurrency:
+  group: bench-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # ── Step 1: read tool names from benchmarks.yaml and build a matrix ──────
   setup:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
@@ -111,7 +120,7 @@ jobs:
   aggregate:
     needs: bench
     runs-on: ubuntu-latest
-    if: always() && github.event_name != 'pull_request' # run even if some bench jobs failed
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }} # run even if some bench jobs failed
     steps:
       - uses: actions/checkout@v4
       - uses: coursier/cache-action@v7
@@ -142,7 +151,7 @@ jobs:
   deploy-pages:
     needs: aggregate
     runs-on: ubuntu-latest
-    if: always() && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     permissions:
       contents: write
     steps:
